@@ -12,12 +12,24 @@ export const Clusters = ({ clusters }: { clusters: ClusterItem[] }) => {
     <Mapbox.ShapeSource id="clusters" shape={shape}>
       <Mapbox.CircleLayer
         id="cluser-circles"
+        // eslint-disable-next-line react-native/no-inline-styles
         style={{
           circleColor: '#3d7ea6',
           circleOpacity: 0.85,
           circleStrokeWidth: 1,
           circleStrokeColor: '#d7e8f2',
           circleRadius: ['step', ['get', 'count'], 14, 10, 18, 50, 24, 200, 30],
+        }}
+      />
+      <Mapbox.SymbolLayer
+        id="cluster-labels"
+        // eslint-disable-next-line react-native/no-inline-styles
+        style={{
+          textField: ['to-string', ['get', 'count']],
+          textSize: 12,
+          textColor: '#f4f1ea',
+          textAllowOverlap: true,
+          textIgnorePlacement: true,
         }}
       />
     </Mapbox.ShapeSource>

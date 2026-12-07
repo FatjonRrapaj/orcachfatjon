@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import Mapbox from '@rnmapbox/maps';
 
@@ -8,6 +8,9 @@ import vesselMock from '../mocks/vessels.json';
 import { ClusterItem, Clusters } from '../components/Clusters';
 import { VesselItem, Vessels } from '../components/Vessels';
 
+const VESSEL_MIN_ZOOM = 12;
+const zoom = 4; //TODO: this has to be updated to the actual zoom level
+
 const MapScreen = () => {
   const cameraRef = React.useRef<Mapbox.Camera>(null);
 
@@ -15,7 +18,12 @@ const MapScreen = () => {
   const [vessels] = useState<VesselItem[]>(vesselMock.items);
   return (
     <View style={styles.container}>
-      <Mapbox.MapView style={styles.map} styleURL={Mapbox.StyleURL.Dark}>
+      <Mapbox.MapView
+        scaleBarEnabled={false}
+        compassEnabled
+        style={styles.map}
+        styleURL={Mapbox.StyleURL.Dark}
+      >
         <Mapbox.Camera
           ref={cameraRef}
           defaultSettings={{
@@ -28,9 +36,9 @@ const MapScreen = () => {
             'vessel-arrow': require('../assets/vessel-arrow.png'),
           }}
         />
-        r
+
         <Clusters clusters={clusters} />
-        <Vessels vessels={vessels} />
+        {zoom >= VESSEL_MIN_ZOOM && <Vessels vessels={vessels} />}
       </Mapbox.MapView>
     </View>
   );

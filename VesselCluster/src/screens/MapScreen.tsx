@@ -4,8 +4,11 @@ import { MapTemplate } from '../templates/MapTemplate';
 import { VesselMap } from '../organisms/VesselMap';
 import clustersJson from '../mocks/clusters.json';
 import vesselsJson from '../mocks/vessels.json';
+import { useViewport } from '../store/viewport';
 
 export const MapScreen = () => {
+  const zoom = useViewport(s => s.zoom);
+  const setViewport = useViewport(s => s.setViewport);
   return (
     <MapTemplate
       map={

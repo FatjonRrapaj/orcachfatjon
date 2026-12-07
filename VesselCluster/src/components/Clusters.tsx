@@ -6,10 +6,27 @@ export type ClusterItem = {
   count: number;
 };
 
-export const Clusters = ({ clusters }: { clusters: ClusterItem[] }) => {
+export const Clusters = ({
+  clusters,
+  onPress,
+}: {
+  clusters: ClusterItem[];
+  onPress: (lon: number, lat: number) => void;
+}) => {
   const shape = toCollection(clusters);
   return (
-    <Mapbox.ShapeSource id="clusters" shape={shape}>
+    <Mapbox.ShapeSource
+      id="clusters"
+      shape={shape}
+      onPress={event => {
+        const feature = event.features[0];
+        if (!feature || feature.geometry.type !== 'Point') return;
+        const lon = feature.geometry.coordinates[0];
+        const lat = feature.geometry.coordinates[1];
+        if (lon === undefined || lat === undefined) return;
+        onPress(lon, lat);
+      }}
+    >
       <Mapbox.CircleLayer
         id="cluser-circles"
         // eslint-disable-next-line react-native/no-inline-styles

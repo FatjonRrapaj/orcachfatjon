@@ -37,7 +37,16 @@ const MapScreen = () => {
           }}
         />
 
-        <Clusters clusters={clusters} />
+        <Clusters
+          clusters={clusters}
+          onPress={(lon, lat) => {
+            cameraRef.current?.setCamera({
+              centerCoordinate: [lon, lat],
+              zoomLevel: zoom + 2,
+              animationDuration: 500,
+            });
+          }}
+        />
         {zoom >= VESSEL_MIN_ZOOM && <Vessels vessels={vessels} />}
       </Mapbox.MapView>
     </View>

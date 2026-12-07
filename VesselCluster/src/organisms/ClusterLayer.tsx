@@ -6,7 +6,7 @@ export type ClusterItem = {
   count: number;
 };
 
-export const Clusters = ({
+export const ClusterLayer = ({
   clusters,
   onPress,
 }: {

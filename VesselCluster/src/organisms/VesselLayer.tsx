@@ -12,7 +12,7 @@ export type VesselItem = {
   age: number;
 };
 
-export const Vessels = ({ vessels }: { vessels: VesselItem[] }) => {
+export const VesselLayer = ({ vessels }: { vessels: VesselItem[] }) => {
   const shape = toCollection(vessels);
   return (
     <Mapbox.ShapeSource id="vessels" shape={shape}>

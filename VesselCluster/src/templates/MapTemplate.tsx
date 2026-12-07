@@ -1,0 +1,23 @@
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+type Props = {
+  map: ReactNode;
+  overlay: ReactNode;
+};
+
+export function MapTemplate({ map, overlay }: Props) {
+  const insets = useSafeAreaInsets();
+  return <View style={styles.root}>{map}</View>;
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#0e141b' },
+  overlay: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+  },
+});

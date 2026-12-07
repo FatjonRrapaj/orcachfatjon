@@ -1,10 +1,12 @@
 import * as React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+
+import Mapbox from '@rnmapbox/maps';
 
 const MapScreen = () => {
   return (
     <View style={styles.container}>
-      <Text>MapScreen</Text>
+      <Mapbox.MapView style={styles.map}></Mapbox.MapView>
     </View>
   );
 };
@@ -16,5 +18,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flex: 1,
+  },
+  map: {
+    width: '100%',
+    height: '100%',
   },
 });

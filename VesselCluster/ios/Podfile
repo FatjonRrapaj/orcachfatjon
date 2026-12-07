@@ -23,6 +23,11 @@ target 'VesselCluster' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
+  pre_install do |installer|
+    $RNMapboxMaps.pre_install(installer)
+  end
+  
+
   post_install do |installer|
     react_native_post_install(
       installer,
@@ -30,5 +35,15 @@ target 'VesselCluster' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+    $RNMapboxMaps.post_install(installer)
+
+    # .env lives at the git/repo root, one level above the React Native app.
+    installer.pods_project.targets.each do |target|
+      next unless target.name == 'react-native-config'
+
+      target.build_configurations.each do |build_config|
+        build_config.build_settings['ENVFILE'] = '../.env'
+      end
+    end
   end
 end

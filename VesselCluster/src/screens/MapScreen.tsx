@@ -1,10 +1,14 @@
-import * as React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, StyleSheet } from 'react-native';
-
 import Mapbox from '@rnmapbox/maps';
+import clusterMock from '../mocks/clusters.json';
+
+import { ClusterItem, Clusters } from '../components/Clusters';
 
 const MapScreen = () => {
   const cameraRef = React.useRef<Mapbox.Camera>(null);
+
+  const [clusters, setClusters] = useState<ClusterItem[]>(clusterMock.items);
 
   return (
     <View style={styles.container}>
@@ -16,6 +20,7 @@ const MapScreen = () => {
             centerCoordinate: [5.0, 55.0],
           }}
         />
+        <Clusters clusters={clusters} />
       </Mapbox.MapView>
     </View>
   );

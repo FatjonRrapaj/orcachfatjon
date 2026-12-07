@@ -11,7 +11,9 @@ export const MapScreen = () => {
       map={
         <VesselMap
           zoom={zoom}
-          data={{ clusters: clustersJson, vessels: vesselsJson }}
+          vessels={vesselsJson.items}
+          clusters={clustersJson.items}
+          // data={{ clusters: clustersJson, vessels: vesselsJson }}
           onIdle={setViewport}
         />
       }

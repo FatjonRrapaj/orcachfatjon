@@ -4,12 +4,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type Props = {
   map: ReactNode;
-  overlay: ReactNode;
+  //   overlay: ReactNode;
 };
 
 export function MapTemplate({ map, overlay }: Props) {
   const insets = useSafeAreaInsets();
-  return <View style={styles.root}>{map}</View>;
+  return (
+    <View style={styles.root}>
+      {map}
+      {/* <View
+        style={[styles.overlay, { top: insets.top + 12 }]}
+        pointerEvents="none"
+      ></View> */}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({

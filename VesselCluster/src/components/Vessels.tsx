@@ -19,6 +19,7 @@ export const Vessels = ({ vessels }: { vessels: VesselItem[] }) => {
       <Mapbox.SymbolLayer
         id="vessel-arrows"
         filter={['has', 'bearing']}
+        // eslint-disable-next-line react-native/no-inline-styles
         style={{
           iconImage: 'vessel-arrow',
           iconRotate: ['get', 'bearing'],
@@ -30,7 +31,9 @@ export const Vessels = ({ vessels }: { vessels: VesselItem[] }) => {
       />
       <Mapbox.CircleLayer
         id="vessel-dots"
+        // the vessels without bearing should be shown as dots
         filter={['!', ['has', 'bearing']]}
+        // eslint-disable-next-line react-native/no-inline-styles
         style={{
           circleRadius: 4,
           circleColor: '#f0c14a',

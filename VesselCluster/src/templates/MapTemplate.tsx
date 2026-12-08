@@ -15,7 +15,9 @@ export function MapTemplate({ map, overlay }: Props) {
       <View
         style={[styles.overlay, { top: insets.top + 12 }]}
         pointerEvents="none"
-      ></View>
+      >
+        {overlay}
+      </View>
     </View>
   );
 }

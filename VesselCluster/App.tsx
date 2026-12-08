@@ -9,7 +9,7 @@ import { StatusBar, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Mapbox from '@rnmapbox/maps';
 import { appConfig } from './src/config';
-import MapScreen from './src/screens/MapScreen';
+import { MapScreen } from './src/screens/MapScreen';
 
 function App() {
   console.log('appConfig.mapboxToken', appConfig.mapboxToken);

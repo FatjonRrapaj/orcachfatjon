@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type Props = {
   map: ReactNode;
-  //   overlay: ReactNode;
+  overlay: ReactNode;
 };
 
 export function MapTemplate({ map, overlay }: Props) {
@@ -12,10 +12,10 @@ export function MapTemplate({ map, overlay }: Props) {
   return (
     <View style={styles.root}>
       {map}
-      {/* <View
+      <View
         style={[styles.overlay, { top: insets.top + 12 }]}
         pointerEvents="none"
-      ></View> */}
+      ></View>
     </View>
   );
 }

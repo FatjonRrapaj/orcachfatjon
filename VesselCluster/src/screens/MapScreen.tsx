@@ -5,6 +5,7 @@ import { VesselMap } from '../organisms/VesselMap';
 import clustersJson from '../mocks/clusters.json';
 import vesselsJson from '../mocks/vessels.json';
 import { useViewport } from '../store/viewport';
+import { StatusPill } from '../molecules/StatusPill';
 
 export const MapScreen = () => {
   const zoom = useViewport(s => s.zoom);
@@ -18,6 +19,15 @@ export const MapScreen = () => {
           clusters={clustersJson.items}
           // data={{ clusters: clustersJson, vessels: vesselsJson }}
           onIdle={setViewport}
+        />
+      }
+      overlay={
+        <StatusPill
+          zoom={zoom}
+
+          // data={query.data}
+          // isLoading={query.isLoading}
+          // isError={query.isError}
         />
       }
     />

@@ -8,13 +8,15 @@ import {
   openFlushClient,
   rowCount,
 } from "./flush";
+import { startMockStream } from "./mock/stream";
 
-const STREAM_URL = "wss://stream.aisstream.io/v0/stream";
+const AISSTREAM_URL = "wss://stream.aisstream.io/v0/stream";
 const WATCHDOG_MS = 60_000;
 const FLUSH_MS = 1000;
 const STATS_MS = 30_000;
 const JANITOR_MS = 60_000;
 
+let streamUrl = AISSTREAM_URL;
 let buffer = new Map<number, Vessel>();
 let socket: WebSocket | null = null;
 let stopping = false;
@@ -28,7 +30,9 @@ let reconnectTimer: NodeJS.Timeout | null = null;
 async function main(): Promise<void> {
   if (!config.aisstreamApiKey) {
     console.log("aisstreamApiKey: ", config.aisstreamApiKey);
-    throw new Error("missing env AISSTREAM_API_KEY");
+    // throw new Error("missing env AISSTREAM_API_KEY");
+    //this creates a mock stream of vessels since we dont have an aisstream api key
+    streamUrl = await startMockStream();
   }
 
   await openFlushClient();
@@ -58,7 +62,7 @@ async function main(): Promise<void> {
 function connect(): void {
   if (stopping) return;
 
-  const ws = new WebSocket(STREAM_URL, { perMessageDeflate: true });
+  const ws = new WebSocket(streamUrl, { perMessageDeflate: true });
   socket = ws;
 
   ws.on("open", () => {

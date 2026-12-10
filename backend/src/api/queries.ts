@@ -1,12 +1,43 @@
 import {
   STALE_AFTER_SECONDS,
   MAX_VESSELS_PER_RESPONSE,
+  clusterCellDeg,
   type VesselItem,
+  type ClusterItem,
   type Bbox,
 } from "shared";
 import { pool } from "../db";
 
 export type Envelope = Bbox | [Bbox, Bbox];
+
+// Mapbox can report lons outside ±180 after a pan across the date line. Wrap first,
+// then split into two boxes when the view still straddles 180.
+export function envelopesFor(bbox: Bbox): Envelope {
+  let [minLon, minLat, maxLon, maxLat] = bbox;
+  if (maxLon - minLon >= 360) {
+    return [-180, minLat, 180, maxLat];
+  }
+
+  minLon = wrapLon(minLon);
+  maxLon = wrapLon(maxLon);
+  if (minLon > maxLon) {
+    return [
+      [minLon, minLat, 180, maxLat],
+      [-180, minLat, maxLon, maxLat],
+    ];
+  }
+  return [minLon, minLat, maxLon, maxLat];
+}
+
+export function lonSpan(bbox: Bbox): number {
+  const [minLon, , maxLon] = bbox;
+  const span = maxLon - minLon;
+  if (span >= 360) return 360;
+  const wrappedMin = wrapLon(minLon);
+  const wrappedMax = wrapLon(maxLon);
+  if (wrappedMin > wrappedMax) return 180 - wrappedMin + (wrappedMax + 180);
+  return wrappedMax - wrappedMin;
+}
 
 export async function queryHealth(): Promise<{
   freshVessels: number;
@@ -89,6 +120,35 @@ export async function queryVessels(envelope: Envelope): Promise<{
   };
 }
 
+export async function queryClusters(
+  envelope: Envelope,
+  zoom: number
+): Promise<ClusterItem[]> {
+  const cell = clusterCellDeg(Math.floor(zoom));
+  const { sql, params } = envelopeSql(envelope);
+  const staleIdx = params.length + 1;
+  const cellIdx = params.length + 2;
+  const result = await pool.query<{ lon: number; lat: number; count: string }>(
+    `
+      SELECT
+        round(avg(lon)::numeric, 4)::float8 AS lon,
+        round(avg(lat)::numeric, 4)::float8 AS lat,
+        count(*)::text AS count
+      FROM vessels
+      WHERE ${sql}
+        AND updated_at > now() - ($${staleIdx}::int * interval '1 second')
+      GROUP BY floor(lon / $${cellIdx}), floor(lat / $${cellIdx})
+      `,
+    [...params, STALE_AFTER_SECONDS, cell]
+  );
+
+  return result.rows.map((row) => ({
+    lon: row.lon,
+    lat: row.lat,
+    count: Number(row.count),
+  }));
+}
+
 function envelopeSql(envelope: Envelope): { sql: string; params: number[] } {
   if (isSplit(envelope)) {
     const [a, b] = envelope;
@@ -106,4 +166,9 @@ function envelopeSql(envelope: Envelope): { sql: string; params: number[] } {
 
 function isSplit(envelope: Envelope): envelope is [Bbox, Bbox] {
   return Array.isArray(envelope[0]);
+}
+
+function wrapLon(lon: number): number {
+  const wrapped = ((((lon + 180) % 360) + 360) % 360) - 180;
+  return wrapped === -180 && lon > 0 ? 180 : wrapped;
 }

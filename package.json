@@ -1,0 +1,9 @@
+{
+  "name": "ais-viewer",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "app",
+    "shared"
+  ]
+}

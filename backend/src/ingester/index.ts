@@ -27,6 +27,7 @@ let reconnectTimer: NodeJS.Timeout | null = null;
 
 async function main(): Promise<void> {
   if (!config.aisstreamApiKey) {
+    console.log("aisstreamApiKey: ", config.aisstreamApiKey);
     throw new Error("missing env AISSTREAM_API_KEY");
   }
 

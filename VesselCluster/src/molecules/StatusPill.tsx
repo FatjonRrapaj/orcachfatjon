@@ -10,7 +10,16 @@ type Props = {
 };
 
 export function StatusPill({ zoom, data, isLoading, isError }: Props) {
-  return <Pill text={statusText(zoom, data, isLoading, isError)} />;
+  return (
+    <Pill
+      text={`Zoom ${zoom.toFixed(1)} · ${statusText(
+        zoom,
+        data,
+        isLoading,
+        isError,
+      )}`}
+    />
+  );
 }
 
 function statusText(

@@ -7,8 +7,6 @@ import { type ViewportResponse, VESSEL_MIN_ZOOM } from 'shared';
 import { ClusterLayer } from '../organisms/ClusterLayer';
 import { VesselLayer } from '../organisms/VesselLayer';
 
-const VESSEL_MIN_ZOOM = 12;
-
 type VesselMapProps = {
   onIdle: (bounds: [number, number, number, number], zoom: number) => void;
   zoom: number;

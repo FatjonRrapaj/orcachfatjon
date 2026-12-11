@@ -16,5 +16,36 @@ services:
       timeout: 5s
       retries: 10
 
+  ingester:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["npx", "tsx", "src/ingester/index.ts"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://ais:ais@db:5432/ais
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["npx", "tsx", "src/api/index.ts"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://ais:ais@db:5432/ais
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+
 volumes:
   pgdata:

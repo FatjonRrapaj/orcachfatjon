@@ -1,0 +1,7 @@
+node_modules
+VesselCluster/ios
+VesselCluster/android
+VesselCluster/assets
+.git
+*.log
+.env

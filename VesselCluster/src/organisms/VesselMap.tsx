@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { View, StyleSheet } from 'react-native';
 import Mapbox, { MapState } from '@rnmapbox/maps';
 
-import { type ClusterItem, type VesselItem, VESSEL_MIN_ZOOM } from 'shared';
+import { type ViewportResponse, VESSEL_MIN_ZOOM } from 'shared';
 
 import { ClusterLayer } from '../organisms/ClusterLayer';
 import { VesselLayer } from '../organisms/VesselLayer';
@@ -12,16 +12,10 @@ const VESSEL_MIN_ZOOM = 12;
 type VesselMapProps = {
   onIdle: (bounds: [number, number, number, number], zoom: number) => void;
   zoom: number;
-  clusters: ClusterItem[];
-  vessels: VesselItem[];
+  data: ViewportResponse | undefined;
 };
 
-export const VesselMap = ({
-  onIdle,
-  zoom,
-  clusters,
-  vessels,
-}: VesselMapProps) => {
+export const VesselMap = ({ onIdle, zoom, data }: VesselMapProps) => {
   const cameraRef = useRef<Mapbox.Camera>(null);
 
   return (
@@ -61,17 +55,21 @@ export const VesselMap = ({
           }}
         />
 
-        <ClusterLayer
-          clusters={clusters}
-          onPress={(lon, lat) => {
-            cameraRef.current?.setCamera({
-              centerCoordinate: [lon, lat],
-              zoomLevel: zoom + 2,
-              animationDuration: 500,
-            });
-          }}
-        />
-        {zoom >= VESSEL_MIN_ZOOM && <VesselLayer vessels={vessels} />}
+        {data?.mode === 'clusters' ? (
+          <ClusterLayer
+            clusters={data.items}
+            onPress={(lon, lat) => {
+              cameraRef.current?.setCamera({
+                centerCoordinate: [lon, lat],
+                zoomLevel: zoom + 2,
+                animationDuration: 500,
+              });
+            }}
+          />
+        ) : null}
+        {zoom >= VESSEL_MIN_ZOOM && data?.mode === 'vessels' ? (
+          <VesselLayer vessels={data.items} />
+        ) : null}
       </Mapbox.MapView>
     </View>
   );

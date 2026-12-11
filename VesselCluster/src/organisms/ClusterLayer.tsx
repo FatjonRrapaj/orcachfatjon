@@ -37,6 +37,7 @@ export const ClusterLayer = ({
       />
       <Mapbox.SymbolLayer
         id="cluster-labels"
+        filter={['>', ['get', 'count'], 1]}
         // eslint-disable-next-line react-native/no-inline-styles
         style={{
           textField: ['to-string', ['get', 'count']],

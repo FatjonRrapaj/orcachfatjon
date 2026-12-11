@@ -2,18 +2,28 @@ import { useRef } from 'react';
 import { View, StyleSheet } from 'react-native';
 import Mapbox, { MapState } from '@rnmapbox/maps';
 
-import { type ViewportResponse, VESSEL_MIN_ZOOM } from 'shared';
+import {
+  type ViewportResponse,
+  type VesselItem,
+  VESSEL_MIN_ZOOM,
+} from 'shared';
 
 import { ClusterLayer } from '../organisms/ClusterLayer';
 import { VesselLayer } from '../organisms/VesselLayer';
 
 type VesselMapProps = {
   onIdle: (bounds: [number, number, number, number], zoom: number) => void;
+  onVesselPress: (vessel: VesselItem) => void;
   zoom: number;
   data: ViewportResponse | undefined;
 };
 
-export const VesselMap = ({ onIdle, zoom, data }: VesselMapProps) => {
+export const VesselMap = ({
+  onIdle,
+  onVesselPress,
+  zoom,
+  data,
+}: VesselMapProps) => {
   const cameraRef = useRef<Mapbox.Camera>(null);
 
   return (
@@ -66,7 +76,16 @@ export const VesselMap = ({ onIdle, zoom, data }: VesselMapProps) => {
           />
         ) : null}
         {zoom >= VESSEL_MIN_ZOOM && data?.mode === 'vessels' ? (
-          <VesselLayer vessels={data.items} />
+          <VesselLayer
+            vessels={data.items}
+            onPress={vessel => {
+              cameraRef.current?.setCamera({
+                centerCoordinate: [vessel.lon, vessel.lat],
+                animationDuration: 500,
+              });
+              onVesselPress(vessel);
+            }}
+          />
         ) : null}
       </Mapbox.MapView>
     </View>

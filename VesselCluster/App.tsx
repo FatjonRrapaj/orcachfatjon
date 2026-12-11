@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { StatusBar, useColorScheme, AppState } from 'react-native';
+import { StatusBar, StyleSheet, useColorScheme, AppState } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Mapbox from '@rnmapbox/maps';
 import {
@@ -24,13 +25,21 @@ function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaProvider>
-      <QueryClientProvider client={queryClient}>
-        <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-        <MapScreen />
-      </QueryClientProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={styles.root}>
+      <SafeAreaProvider>
+        <QueryClientProvider client={queryClient}>
+          <StatusBar
+            barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+          />
+          <MapScreen />
+        </QueryClientProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+});
 
 export default App;

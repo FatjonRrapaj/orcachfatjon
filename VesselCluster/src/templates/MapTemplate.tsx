@@ -5,9 +5,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 type Props = {
   map: ReactNode;
   overlay: ReactNode;
+  sheet?: ReactNode;
 };
 
-export function MapTemplate({ map, overlay }: Props) {
+export function MapTemplate({ map, overlay, sheet }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <View style={styles.root}>
@@ -18,6 +19,7 @@ export function MapTemplate({ map, overlay }: Props) {
       >
         {overlay}
       </View>
+      {sheet}
     </View>
   );
 }

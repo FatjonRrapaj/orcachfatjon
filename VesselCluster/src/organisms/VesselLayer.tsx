@@ -4,10 +4,24 @@ import { FeatureCollection, Point } from 'geojson';
 
 import { type VesselItem } from 'shared';
 
-export const VesselLayer = ({ vessels }: { vessels: VesselItem[] }) => {
+type Props = {
+  vessels: VesselItem[];
+  onPress: (vessel: VesselItem) => void;
+};
+
+export const VesselLayer = ({ vessels, onPress }: Props) => {
   const shape = toCollection(vessels);
   return (
-    <Mapbox.ShapeSource id="vessels" shape={shape}>
+    <Mapbox.ShapeSource
+      id="vessels"
+      shape={shape}
+      hitbox={{ width: 24, height: 24 }}
+      onPress={event => {
+        const id = event.features[0]?.properties?.id;
+        const vessel = vessels.find(v => v.id === id);
+        if (vessel) onPress(vessel);
+      }}
+    >
       <Mapbox.SymbolLayer
         id="vessel-arrows"
         filter={['has', 'bearing']}

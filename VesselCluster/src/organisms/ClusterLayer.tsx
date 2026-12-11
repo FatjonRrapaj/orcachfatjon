@@ -1,10 +1,7 @@
 import Mapbox from '@rnmapbox/maps';
 import { FeatureCollection, Point } from 'geojson';
-export type ClusterItem = {
-  lon: number;
-  lat: number;
-  count: number;
-};
+
+import { type ClusterItem } from 'shared';
 
 export const ClusterLayer = ({
   clusters,

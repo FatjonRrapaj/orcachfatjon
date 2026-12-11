@@ -2,8 +2,10 @@ import { useRef } from 'react';
 import { View, StyleSheet } from 'react-native';
 import Mapbox, { MapState } from '@rnmapbox/maps';
 
-import { ClusterLayer, ClusterItem } from '../organisms/ClusterLayer';
-import { VesselLayer, VesselItem } from '../organisms/VesselLayer';
+import { type ClusterItem, type VesselItem, VESSEL_MIN_ZOOM } from 'shared';
+
+import { ClusterLayer } from '../organisms/ClusterLayer';
+import { VesselLayer } from '../organisms/VesselLayer';
 
 const VESSEL_MIN_ZOOM = 12;
 

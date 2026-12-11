@@ -1,12 +1,7 @@
 import { create } from 'zustand';
 
-//TODO: move to types
-export type Bbox = [
-  minLon: number,
-  minLat: number,
-  maxLon: number,
-  maxLat: number,
-];
+import { type Bbox } from 'shared';
+import { appConfig } from '../config';
 
 type ViewportState = {
   bbox: Bbox;
@@ -16,8 +11,12 @@ type ViewportState = {
 
 export const useViewport = create<ViewportState>(set => ({
   //TODO: move to a config (this is hambug coords)
-  bbox: initialBbox(9.97, 53.54, 4),
-  zoom: 4,
+  bbox: initialBbox(
+    appConfig.startLon,
+    appConfig.startLat,
+    appConfig.startZoom,
+  ),
+  zoom: appConfig.startZoom,
   setViewport: (bbox, zoom) => set({ bbox, zoom }),
 }));
 

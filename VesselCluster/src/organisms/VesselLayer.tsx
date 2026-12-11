@@ -2,15 +2,7 @@ import React from 'react';
 import Mapbox from '@rnmapbox/maps';
 import { FeatureCollection, Point } from 'geojson';
 
-export type VesselItem = {
-  id: number;
-  lon: number;
-  lat: number;
-  bearing: number | null;
-  sog: number | null;
-  name: string | null;
-  age: number;
-};
+import { type VesselItem } from 'shared';
 
 export const VesselLayer = ({ vessels }: { vessels: VesselItem[] }) => {
   const shape = toCollection(vessels);

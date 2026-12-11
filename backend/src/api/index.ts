@@ -3,6 +3,7 @@ import cors from "@fastify/cors";
 import compress from "@fastify/compress";
 
 import { pool } from "../db";
+import { startCacheSweeper } from "./cache";
 import { config } from "../config";
 import { registerRoutes } from "./routes";
 
@@ -13,9 +14,11 @@ async function main() {
   await app.register(compress);
   await app.register(cors, { origin: true });
   await registerRoutes(app);
+  const sweeper = startCacheSweeper(2000);
   await app.listen({ port: config.port, host: "0.0.0.0" });
 
   async function shutdown(): Promise<void> {
+    clearInterval(sweeper);
     await app.close();
     await pool.end();
   }

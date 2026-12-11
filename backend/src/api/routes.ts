@@ -1,9 +1,15 @@
 import { FastifyInstance } from "fastify";
 import { z } from "zod";
 
-import { VESSEL_MIN_ZOOM, MAX_VESSEL_BBOX_SPAN_DEG, type Bbox } from "shared";
+import {
+  VESSEL_MIN_ZOOM,
+  MAX_VESSEL_BBOX_SPAN_DEG,
+  type Bbox,
+  type ViewportResponse,
+} from "shared";
 import { queryHealth } from "./queries";
-import { envelopesFor, lonSpan, queryClusters } from "./queries";
+import { envelopesFor, lonSpan, queryClusters, queryVessels } from "./queries";
+import { cached } from "./cache";
 
 const CACHE_TTL_MS = 2000;
 
@@ -85,4 +91,8 @@ function parseBbox(raw: string): Bbox | null {
   const [minLon, minLat, maxLon, maxLat] = parts;
   if (minLat > maxLat) return null;
   return [minLon, minLat, maxLon, maxLat];
+}
+
+function fmt(n: number): string {
+  return n.toFixed(5);
 }

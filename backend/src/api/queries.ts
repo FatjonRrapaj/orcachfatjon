@@ -90,7 +90,7 @@ export async function queryVessels(envelope: Envelope): Promise<{
           WHEN cog IS NOT NULL AND sog > 0.5 THEN cog::float8
           ELSE NULL
         END AS bearing,
-        sog::float8 AS sog,
+        round(sog::numeric, 1)::float8 AS sog,
         name,
         floor(extract(epoch FROM (now() - updated_at)))::int AS age
       FROM vessels

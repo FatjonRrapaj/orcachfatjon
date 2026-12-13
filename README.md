@@ -2,6 +2,14 @@
 
 This app is built to solve the coding challenge the GetOrca Presented
 
+## App Demo (video)
+
+Walkthrough of the map: clusters → zooming in → individual vessels → vessel details.
+
+[Watch the demo](docs/explanation.mp4)
+
+<video src="docs/explanation.mp4" controls width="100%"></video>
+
 ## What's in here
 
 This is a monorepo contains the App and the Backend Inside.

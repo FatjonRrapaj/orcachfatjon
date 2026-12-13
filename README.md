@@ -126,9 +126,6 @@ npm run android
 
 ## Environment variables
 
+- MAPBOX_PUBLIC_TOKEN
 - DATABASE_URL
 - AISSTREAM_API_KEY (empty means the mock stream)
-- PORT
-- STALE_DELETE_AFTER (default 1h)
-- MAPBOX_PUBLIC_TOKEN
-- API_URL

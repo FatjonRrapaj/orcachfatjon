@@ -30,6 +30,24 @@ It uses TanStack Query for handling/caching the requests, MapBox for the map, Zu
 
 The App is named VesselCluster because besides meeting the requirements, for a better UX, it presents clusters of ships in the MAP, in zoom levels below 12.
 
+## App Demo
+
+Clusters at a low zoom (traffic overview, not individual ships):
+
+![Clusters zoomed out](docs/demo-clusters-zoomed-out.png)
+
+Closer zoom — smaller clusters / fewer ships per bubble:
+
+![Clusters closer](docs/demo-clusters-closer.png)
+
+Zoom 12 and above — individual vessels as arrows (heading) on the map:
+
+![Individual vessels](docs/demo-vessels.png)
+
+Tap a vessel — map centers on it and a bottom sheet shows its info (name, MMSI, lat/lon, speed, course, last update):
+
+![Vessel bottom sheet](docs/demo-vessel-sheet.png)
+
 ## The Backend
 
 The Backend is built in TypeScript, Postgres, Fastify and lives inside Docker Containers.
